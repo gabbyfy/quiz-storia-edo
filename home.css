@@ -1,0 +1,88 @@
+/* La casa del quiz di Cri: sempre sul nero del marchio (come il palco del gioco), un solo giallo, molle e respiro. */
+.casa-body{background:var(--e-notte);color:#F5F5F2;font-family:var(--font);-webkit-font-smoothing:antialiased}
+.casa{min-height:100dvh}
+.casa-dentro{max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.casa-testa{display:flex;align-items:center;justify-content:space-between;height:44px}
+.casa-logo{height:24px;width:auto;display:block}
+.casa-record{font-family:var(--font-titoli);font-weight:600;font-size:var(--t-nota);color:var(--e-grigio-notte);letter-spacing:.02em;padding:7px 12px;border-radius:999px;background:var(--e-notte-2)}
+.casa-record b{color:var(--e-giallo);font-weight:800;margin-left:4px}
+
+.casa-eroe{position:relative;text-align:center;padding:26px 0 8px;display:flex;flex-direction:column;align-items:center}
+.casa-alone{position:absolute;top:-10px;left:50%;width:340px;height:340px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--e-giallo) 22%,transparent) 0%,transparent 62%);filter:blur(8px);pointer-events:none;animation:respiro-alone 5s ease-in-out infinite}
+.casa-boss{position:relative;width:148px;height:148px;margin-bottom:22px;animation:galleggia 4.2s ease-in-out infinite}
+.casa-volto{width:100%;height:100%;display:block;cursor:pointer;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55));box-shadow:none}
+.casa-volto .volto-tessera{stroke:color-mix(in srgb,var(--e-bianco) 14%,transparent);stroke-width:10}
+.casa-sopra{margin:0;font-family:var(--font-titoli);font-weight:600;font-size:var(--t-nota);text-transform:uppercase;letter-spacing:.14em;color:var(--e-grigio-notte)}
+.casa-titolo{margin:8px 0 0;font-family:var(--font-titoli);font-weight:800;font-size:clamp(38px,11vw,52px);line-height:1;letter-spacing:var(--spaziatura-titolo);color:#F5F5F2}
+.casa-titolo .ev{display:inline-block;background:var(--e-giallo);color:var(--e-inchiostro);padding:0 .14em;margin-top:.08em;border-radius:.12em;transform:rotate(-1.5deg)}
+.casa-sotto{margin:14px 0 22px;color:var(--e-grigio-notte);font-size:var(--t-piccolo)}
+
+.grande-via{flex-direction:column;gap:2px;min-height:68px;background:var(--e-giallo);color:var(--e-inchiostro);font-size:20px;font-weight:800;
+  box-shadow:0 10px 30px -8px color-mix(in srgb,var(--e-giallo) 55%,transparent),inset 0 -3px 0 rgba(0,0,0,.18);position:relative;overflow:hidden}
+.grande-via small{font-family:var(--font);font-weight:600;font-size:var(--t-nota);opacity:.72}
+.grande-via::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:luccica 3.6s ease-in-out 1.4s infinite}
+.grande-via:hover{transform:translateY(-1px)}
+
+.casa-ripasso{all:unset;box-sizing:border-box;margin-top:14px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--raggio);cursor:pointer;
+  background:color-mix(in srgb,var(--e-sbagliato-notte) 12%,var(--e-notte-2));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--e-sbagliato-notte) 45%,transparent);transition:transform .25s var(--molla)}
+.casa-ripasso:active{transform:scale(.98)}
+.casa-ripasso > span:not(.modo-icona){flex:1;display:flex;flex-direction:column;gap:2px}
+.casa-ripasso b{font-family:var(--font-titoli);font-weight:700}
+.casa-ripasso small{color:var(--e-grigio-notte);font-size:var(--t-nota)}
+.casa-ripasso .modo-icona{color:var(--e-sbagliato-notte);background:color-mix(in srgb,var(--e-sbagliato-notte) 16%,transparent)}
+.casa-ripasso > i{font-style:normal;font-weight:800;color:var(--e-sbagliato-notte)}
+
+.casa-h2{margin:30px 2px 12px;font-family:var(--font-titoli);font-weight:800;font-size:var(--t-h3);letter-spacing:-.01em;color:#F5F5F2}
+.casa-modi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modo-carta{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 14px 15px;min-height:108px;border-radius:var(--raggio);
+  background:var(--e-notte-2);box-shadow:inset 0 0 0 1px var(--e-linea-notte);cursor:pointer;transition:transform .3s var(--molla),box-shadow .2s,background .2s;position:relative;overflow:hidden}
+.modo-carta:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--e-giallo) 60%,transparent)}
+.modo-carta:active{transform:scale(.96)}
+.modo-carta b{margin-top:auto;font-family:var(--font-titoli);font-weight:700;font-size:16px;color:#F5F5F2}
+.modo-carta small{font-size:var(--t-nota);color:var(--e-grigio-notte)}
+.modo-icona{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--e-giallo) 14%,transparent);color:var(--e-giallo);flex:none}
+.modo-icona svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.modo-carta[data-modo=tutto]{background:linear-gradient(140deg,color-mix(in srgb,var(--e-giallo) 16%,var(--e-notte-2)),var(--e-notte-2) 70%)}
+
+.casa-argomenti{display:flex;flex-direction:column;gap:8px}
+.arg-riga{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:var(--raggio);background:var(--e-notte-2);
+  box-shadow:inset 0 0 0 1px var(--e-linea-notte);cursor:pointer;transition:transform .3s var(--molla),box-shadow .2s}
+.arg-riga:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--e-giallo) 60%,transparent)}
+.arg-riga:hover .arg-freccia{transform:translateX(3px);color:var(--e-giallo)}
+.arg-riga:active{transform:scale(.98)}
+.arg-num{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:var(--e-inchiostro);box-shadow:inset 0 0 0 1.5px var(--e-linea-notte);
+  font-family:var(--font-numeri);font-weight:800;color:var(--e-giallo);font-variant-numeric:tabular-nums}
+.arg-testo{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.arg-testo b{font-family:var(--font-titoli);font-weight:700;font-size:16px;color:#F5F5F2}
+.arg-testo small{font-size:var(--t-nota);color:var(--e-grigio-notte)}
+.arg-barra{display:block;height:5px;border-radius:9px;background:var(--e-linea-notte);overflow:hidden;margin-top:5px}
+.arg-barra i{display:block;height:100%;border-radius:inherit;background:var(--e-grigio-notte);transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--entra)}
+.arg-barra i.vai{transform:scaleX(var(--w))}
+.arg-barra i.pieno{background:var(--e-giallo)}
+.arg-freccia{font-style:normal;font-weight:800;color:var(--e-grigio-notte);transition:transform .25s var(--molla),color .2s}
+
+.casa-piede{margin:30px 4px 0;text-align:center;font-size:var(--t-nota);color:var(--e-grigio-notte);line-height:1.5}
+.modo-carta:focus-visible,.arg-riga:focus-visible,.casa-ripasso:focus-visible,.grande-via:focus-visible{outline:3px solid var(--e-giallo);outline-offset:3px}
+
+@keyframes galleggia{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes respiro-alone{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.08)}}
+@keyframes luccica{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.casa-boss,.casa-alone,.grande-via::after{animation:none}}
+@media (min-width:700px){.casa-modi{grid-template-columns:repeat(3,1fr)}}
+
+/* quiz di Edo (3/12): le schede dei due parziali e la seconda grande via */
+.schede{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:6px 0 16px;border-radius:calc(var(--raggio) + 4px);background:var(--e-notte-2);box-shadow:inset 0 0 0 1px var(--e-linea-notte)}
+.scheda{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:var(--raggio);text-align:left;transition:background .25s,transform .25s var(--molla),box-shadow .25s}
+.scheda b{font-family:var(--font-titoli);font-weight:800;font-size:16px;color:#F5F5F2}
+.scheda small{font-size:12px;line-height:1.3;color:var(--e-grigio-notte)}
+.scheda[aria-selected=true]{background:var(--e-giallo);box-shadow:0 6px 18px -8px color-mix(in srgb,var(--e-giallo) 70%,transparent)}
+.scheda[aria-selected=true] b,.scheda[aria-selected=true] small{color:var(--e-inchiostro)}
+.scheda:active{transform:scale(.97)}
+.scheda:focus-visible{outline:3px solid var(--e-giallo);outline-offset:3px}
+.casa-vie{display:flex;flex-direction:column;gap:10px}
+.grande-via.seconda{background:var(--e-notte-2);color:#F5F5F2;box-shadow:inset 0 0 0 2px var(--e-giallo)}
+.grande-via.seconda::after{animation-delay:3.2s;opacity:.35}
+.grande-via.seconda small{opacity:.8}
+.casa-progresso{margin:4px 2px 0;text-align:center;font-size:var(--t-nota);color:var(--e-grigio-notte)}
+.casa-arriva{margin:10px 0 0;padding:22px 16px;border-radius:var(--raggio);text-align:center;background:var(--e-notte-2);color:var(--e-grigio-notte)}

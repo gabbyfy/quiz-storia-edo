@@ -1,0 +1,74 @@
+/* Esamone · token del marchio · palette A «Evidenziatore» · 8/11/2026 · PROVVISORIA, da confermare da Gabriele
+   Regole complete in marchio/SISTEMA.md. Contrasti WCAG 2.2 calcolati con la formula ufficiale (tabella in SISTEMA.md §1.5).
+   Nel codice si usano i RUOLI (--fondo, --testo, --bottone…), mai i colori base. */
+
+:root{
+  /* colori base */
+  --e-inchiostro:#111113;   /* testi sul chiaro, fondi scuri dei post, bottone principale sul chiaro, fondo dell'icona */
+  --e-notte:#0B0B0C;        /* fondo del tema scuro */
+  --e-notte-2:#1A1A1D;      /* schede sul tema scuro */
+  --e-bianco:#FFFFFF;       /* fondo di sito e app chiari, schede */
+  --e-carta:#F4F4F0;        /* fondo delle sezioni alternate, risposte non scelte */
+  --e-linea:#E4E4E0;        /* bordi e separatori (solo decorativi) */
+  --e-grigio:#5E5E66;       /* testo secondario sul chiaro (mai sul giallo) */
+  --e-grigio-notte:#A1A1AA; /* testo secondario sul tema scuro */
+  --e-linea-notte:#2A2A2E;
+  --e-giallo:#FFD400;       /* IL colore nostro. Solo: su inchiostro/notte, o come fondo pieno con testo inchiostro.
+                               MAI testo giallo su bianco o carta (1,43:1). */
+  --e-ocra:#8A6500;         /* rarissimo: un'etichetta «gialla» sul chiaro quando serve testo (5,33:1 sul bianco) */
+
+  /* colori di servizio del quiz: sempre con simbolo e parola, mai solo il colore */
+  --e-giusto:#067647;    --e-giusto-fondo:#E6F4EC;    --e-giusto-notte:#3CCB7F;
+  --e-sbagliato:#C8243F; --e-sbagliato-fondo:#FCE9EC; --e-sbagliato-notte:#FF6B81;
+
+  /* ruoli */
+  --fondo:var(--e-bianco);
+  --fondo-2:var(--e-carta);
+  --scheda:var(--e-bianco);
+  --testo:var(--e-inchiostro);
+  --testo-2:var(--e-grigio);
+  --linea:var(--e-linea);
+  --bottone:var(--e-inchiostro);
+  --bottone-testo:var(--e-bianco);
+  --evidenzia:var(--e-giallo);        /* sfondo dietro UNA parola (testo inchiostro sopra) */
+  --segno:var(--e-inchiostro);        /* logotipo e barra del boss sul chiaro */
+  --barra-boss:var(--e-inchiostro);
+  --giusto:var(--e-giusto);  --giusto-fondo:var(--e-giusto-fondo);
+  --sbagliato:var(--e-sbagliato); --sbagliato-fondo:var(--e-sbagliato-fondo);
+
+  /* font: titoli Archivo (SIL OFL 1.1, file in marchio/font/, dal NOSTRO server); testi col font di sistema */
+  --font-titoli:"Archivo",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Archivo",sans-serif;
+  --font-numeri:"Archivo",-apple-system,system-ui,sans-serif;   /* + font-variant-numeric:tabular-nums */
+
+  /* scala (sito e app, px) */
+  --t-display:44px; --t-h1:34px; --t-h2:26px; --t-h3:20px; --t-corpo:17px; --t-piccolo:15px; --t-nota:13px;
+  --peso-titolo:800; --peso-sotto:600; --peso-corpo:400;
+  --spaziatura-titolo:-0.03em;
+
+  /* forme e movimento (come il prototipo F) */
+  --raggio:20px; --raggio-bottone:16px; --raggio-icona:22.37%;
+  --molla:cubic-bezier(.34,1.56,.64,1); --uscita:cubic-bezier(.2,.8,.2,1); --entra:cubic-bezier(.16,1,.3,1);
+}
+
+@media (prefers-color-scheme:dark){
+  :root{
+    --fondo:var(--e-notte);
+    --fondo-2:var(--e-notte-2);
+    --scheda:var(--e-notte-2);
+    --testo:#F5F5F2;
+    --testo-2:var(--e-grigio-notte);
+    --linea:var(--e-linea-notte);
+    --bottone:var(--e-giallo);
+    --bottone-testo:var(--e-inchiostro);
+    --segno:#F5F5F2;
+    --barra-boss:var(--e-giallo);
+    --giusto:var(--e-giusto-notte); --giusto-fondo:#10291D;
+    --sbagliato:var(--e-sbagliato-notte); --sbagliato-fondo:#33141A;
+  }
+}
+
+/* Archivo dal nostro server (mai fonts.googleapis.com). Copiare marchio/font/*.woff2 in /font/ del sito. */
+@font-face{font-family:"Archivo";src:url("../font/archivo-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url("../font/archivo-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Archivo";src:url("../font/archivo-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
