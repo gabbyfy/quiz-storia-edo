@@ -10,7 +10,7 @@
 .casa-eroe{position:relative;text-align:center;padding:26px 0 8px;display:flex;flex-direction:column;align-items:center}
 .casa-alone{position:absolute;top:-10px;left:50%;width:340px;height:340px;transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(circle,color-mix(in srgb,var(--e-giallo) 22%,transparent) 0%,transparent 62%);pointer-events:none}
-.casa-boss{position:relative;width:148px;height:148px;margin-bottom:22px;animation:galleggia 4.2s ease-in-out infinite}
+.casa-boss{position:relative;width:148px;height:148px;margin-bottom:22px;}
 .casa-volto{width:100%;height:100%;display:block;cursor:pointer}
 .casa-volto .volto-tessera{stroke:color-mix(in srgb,var(--e-bianco) 14%,transparent);stroke-width:10}
 .casa-sopra{margin:0;font-family:var(--font-titoli);font-weight:600;font-size:var(--t-nota);text-transform:uppercase;letter-spacing:.14em;color:var(--e-grigio-notte)}
@@ -19,9 +19,8 @@
 .casa-sotto{margin:14px 0 22px;color:var(--e-grigio-notte);font-size:var(--t-piccolo)}
 
 .grande-via{flex-direction:column;gap:2px;min-height:68px;background:var(--e-giallo);color:var(--e-inchiostro);font-size:20px;font-weight:800;
-  box-shadow:0 10px 30px -8px color-mix(in srgb,var(--e-giallo) 55%,transparent),inset 0 -3px 0 rgba(0,0,0,.18);position:relative;overflow:hidden}
+  box-shadow:0 10px 30px -8px color-mix(in srgb,var(--e-giallo) 55%,transparent),inset 0 -3px 0 rgba(0,0,0,.18);position:relative;overflow:hidden;isolation:isolate}
 .grande-via small{font-family:var(--font);font-weight:600;font-size:var(--t-nota);opacity:.72}
-.grande-via::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:luccica 3.6s ease-in-out 1.4s 2}
 .grande-via:hover{transform:translateY(-1px)}
 
 .casa-ripasso{all:unset;box-sizing:border-box;margin-top:14px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--raggio);cursor:pointer;
@@ -68,7 +67,7 @@
 @keyframes galleggia{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 @keyframes respiro-alone{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.08)}}
 @keyframes luccica{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
-@media (prefers-reduced-motion:reduce){.casa-boss,.casa-alone,.grande-via::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.casa-boss,.casa-alone,}
 @media (min-width:700px){.casa-modi{grid-template-columns:repeat(3,1fr)}}
 
 /* quiz di Edo (3/12): le schede dei due parziali e la seconda grande via */
@@ -82,7 +81,12 @@
 .scheda:focus-visible{outline:3px solid var(--e-giallo);outline-offset:3px}
 .casa-vie{display:flex;flex-direction:column;gap:10px}
 .grande-via.seconda{background:var(--e-notte-2);color:#F5F5F2;box-shadow:inset 0 0 0 2px var(--e-giallo)}
-.grande-via.seconda::after{animation-delay:3.2s;opacity:.35}
 .grande-via.seconda small{opacity:.8}
 .casa-progresso{margin:4px 2px 0;text-align:center;font-size:var(--t-nota);color:var(--e-grigio-notte)}
 .casa-arriva{margin:10px 0 0;padding:22px 16px;border-radius:var(--raggio);text-align:center;background:var(--e-notte-2);color:var(--e-grigio-notte)}
+
+/* 11/12: su un PC Windows la parte alta diventava arancione: niente strati animati sopra i bottoni */
+.grande-via::before,.grande-via::after{content:none!important;display:none!important}
+/* 11/12 bis: home ferma del tutto (scheda video di Edo disegnava un blocco arancione sopra) */
+.casa-alone{display:none!important}
+.casa-boss,.casa-volto,.casa-volto *{animation:none!important;transition:none!important;will-change:auto!important}
